@@ -1,21 +1,19 @@
 import db from "#db/client";
+
 import { createTask } from "#db/queries/tasks";
 import { createUser } from "#db/queries/users";
-import { createUserTask } from "#db/queries/usertasks";
 
-(async () => {
-  await db.connect();
-  await seed();
-  await db.end();
-  console.log("🌱 Database seeded.");
-})();
+await db.connect();
+await seed();
+await db.end();
+console.log("🌱 Database seeded.");
 
-///Seed 1 User with 3 Tasks.
-
+//CREATE A USER WITH 3 TASKS
 async function seed() {
-  const user = await createUser("username", "password");
-  for (let i = 1; i <= 3; i++) {
-    await createTask("title" + i, "done" + i, user.id);
-    await createUserTask("title" + i, "done" + i, user.id);
-  }
+  for(let i = 1; i <= 1; i++){
+ const user = await createUser("user " + i, "password");
+ await createTask("Task 1", true, user.id);
+ await createTask("Task 2", false, user.id);
+ await createTask("Task 3", false, user.id);
 }
+ }
