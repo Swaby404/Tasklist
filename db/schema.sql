@@ -25,3 +25,5 @@ CREATE TABLE user_tasks (
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
 );
 
+
+

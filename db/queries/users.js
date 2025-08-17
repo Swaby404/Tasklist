@@ -1,8 +1,6 @@
 import db from "#db/client";
 import bcrypt from "bcrypt";
 
-
-
 export async function createUser(username, password) {
    
   const sql = `
@@ -19,3 +17,28 @@ export async function createUser(username, password) {
   return user;
 }
 
+export async function getUsernameAndPassword(username, password) {
+  const sql = `
+    SELECT * FROM users
+    WHERE username = $1
+  `;
+  const {
+    rows: [user],
+  } = await db.query(sql, [username]);
+  if (!user) return null;
+  const isValidPassword = await bcrypt.compare(password, user.password);
+  return isValidPassword ? user : null;
+}
+export async function getUserById(id) {
+  const sql = `
+    SELECT * FROM users
+    WHERE id = $1
+  `;
+  const {
+    rows: [user],
+  } = await db.query(sql, [id]);
+  return user;
+}
+
+
+ 

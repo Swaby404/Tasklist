@@ -2,6 +2,20 @@ import express from "express";
 const app = express();
 export default app;
 
+import getUserFromToken from "#middleware/getUserFromToken";
+import tasksRouter from "#api/tasks";
+import usersRouter from "#api/users";
+
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use(getUserFromToken);
+
+app.use("/tasks", tasksRouter);
+app.use("/users", usersRouter);
+
+
 app.use((err, req, res, next) => {
   switch (err.code) {
     // Invalid type
